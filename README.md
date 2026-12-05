@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 집구해조 | 청년 실질 주거비 진단
 
-## Getting Started
+**지원정책을 반영한 나의 진짜 주거비**
 
-First, run the development server:
+🔗 https://jipguhaejo.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+월세만 보면 놓치는 비용이 있습니다. 집구해조는 국토교통부 월세 실거래가로 보증금까지 환산한 동네 시세를 구하고, 받을 수 있는 청년 주거정책을 빼서 광진구에서 실제로 한 달에 얼마가 드는지 알려 드립니다.
+
+| 대상 지역 | 비교하는 동 | 반영하는 정책 |
+|---|---|---|
+| 서울 광진구 | 7개 법정동 | 청년 주거정책 12건 |
+
+## 이렇게 이용하세요
+
+1. **내 조건 입력**: 나이, 월소득, 무주택 여부, 찾는 주택유형과 가진 보증금을 입력합니다.
+2. **정책 자동 매칭**: 받을 수 있는 청년 주거정책을 찾아 지원금을 반영합니다.
+3. **집 추천·진짜 주거비 확인**: 실제 계약된 집 중 지원금을 반영해 부담이 가장 적은 집을 추천하고, 실질 월·연 주거비와 동네 순위를 보여 줍니다.
+
+## 실질 주거비란?
+
+보증금도 비용입니다. 은행에 두었다면 받았을 이자만큼을 매달 내는 셈이죠. 여기에 월세를 더하고, 받을 수 있는 정책 지원금을 빼면 실제로 부담하는 주거비가 나옵니다.
+
+```
+월세 + 보증금 × 연이율 ÷ 12
+− 정책 지원금
+= 실질 월 주거비
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 주요 메뉴
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 메뉴 | 경로 |
+|---|---|
+| 집 추천 | `/recommend` |
+| 주거비 진단 | `/diagnosis` |
+| 동네 비교 | `/compare` |
+| 청년 주거정책 | `/policies` |
+| 서비스 소개 | `/about` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 기술 스택
 
-## Learn More
+- Next.js 16 · React 19 · TypeScript · Tailwind CSS 4
+- Leaflet / react-leaflet (지도), Recharts (차트), PapaParse (CSV 데이터)
+- Anthropic Claude API (AI 설명 기능)
+- Vitest (단위 테스트), Playwright (E2E 테스트)
 
-To learn more about Next.js, take a look at the following resources:
+## 폴더 구조
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/      페이지와 UI 컴포넌트, API 라우트
+lib/      주거비 계산, 정책 매칭, 추천 로직
+data/     실거래가·정책·법정동 경계 등 데이터
+raw/      정책 공고 원문
+wiki/     프로젝트 문서 (개념, 데이터, 설계 결정)
+e2e/      Playwright E2E 테스트
+scripts/  데이터 전처리 스크립트
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 로컬에서 실행하기
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+브라우저에서 http://localhost:3000 에 접속합니다. AI 설명 기능을 쓰려면 `ANTHROPIC_API_KEY` 환경변수가 필요합니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test          # 단위 테스트
+npm run test:e2e  # E2E 테스트
+```
+
+> 계산 결과는 예상 금액이며, 최종 자격은 각 정책 공고를 기준으로 합니다.
